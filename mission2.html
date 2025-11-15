@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Mission 2 — KDou</title>
+        <link rel="stylesheet" href="assets/css/style.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container header-inner">
+                <a href="index.html" class="logo">KDou</a>
+                <nav class="main-nav" aria-label="Navigation principale">
+                    <ul>
+                        <li><a href="mission1.html">Mission 1</a></li>
+                        <li><a href="mission2.html">Mission 2</a></li>
+                        <li><a href="mission3.html">Mission 3</a></li>
+                        <li><a href="methodologie.html">Méthodologie</a></li>
+                        <li><a href="conclusion.html">Conclusion</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+
+        <main class="container">
+            <h1 class="fade-in">Mission 2 — Interface low-code (Access QBE)</h1>
+
+
+            <section>
+                <h2>Contexte</h2>
+                <p>
+                La Mission 2 avait pour objectif de commencer l’exploitation concrète de la base de données de KDou afin de générer des analyses et indicateurs pertinents. Nous avons ouvert le fichier <em>KDouSAE2025.accdb</em> fourni et étudié la structure de chaque table ainsi que les relations existantes entre elles, ce qui nous a permis de comprendre l’organisation globale des données. Cette étape a été essentielle pour préparer des requêtes fiables et éviter toute incohérence lors de l’analyse.
+                </p>
+                <p>
+                Pour cette mission, nous avons utilisé l’interface Low Code d’<a href="https://www.microsoft.com/fr-fr/microsoft-365/access" target="_blank" class="link-custom">Access</a>, combinant la création graphique (mode QBE) et le langage SQL généré automatiquement. Cette approche a facilité la production de résultats précis tout en offrant une compréhension progressive du fonctionnement des requêtes. Nous avons pu ainsi créer des requêtes pour visualiser la répartition des clients par ville, le chiffre d’affaires par produit, ou encore le suivi des commandes en cours. 
+                </p>
+                <p>
+                Cette étape nous a également permis de constater l’importance d’un contrôle strict des données et de la normalisation des informations, déjà soulignée lors de la <a href="mission1.html" class="link-custom">Mission 1</a>. Les indicateurs obtenus serviront de base pour des analyses plus avancées dans la Mission 3, en garantissant que les résultats soient cohérents, exploitables et directement liés aux décisions stratégiques que KDou pourrait envisager.
+                </p>
+            </section>
+
+
+            <section>
+                <h2>Indicateur exemple</h2>
+                <h3>Énoncé</h3>
+                <p>Quels sont les produits des États-Unis coûtant moins de 25 € ?</p>
+
+
+                <h3>Interprétation</h3>
+                <p>Permet d'identifier les produits importés des Etats-Unis les plus abordables. L’objectif est de trouver des fournisseurs offrants des articles à faible coût d’achat, ce qui pourrait aider à améliorer les marges ou à proposer des produits d’entrée de gamme.</p>
+
+
+                <h3>Résultat (extrait)</h3>
+                <table class="result">
+                    <caption>Extrait : produits importés peu coûteux</caption>
+                    <thead>
+                        <tr>
+                            <th>Nom produit</th>
+                            <th>CoutAchat</th>
+                            <th>Société</th>
+                            <th>Ville</th>
+                            <th>Pays</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Grandma's Boysenberrt Spread</td><td>20,83€</td><td>Miss Ruby's Kitchen</td><td>Ann Arbor</td><td>Etats-Unis</td></tr>
+                        <tr><td>Boston Crab Meat</td><td>15,33€</td><td>Atlantic Bay Fish Co.</td><td>Boston</td><td>USA</td></tr>
+                        <tr><td>Louisiana Hot Spiced Okra</td><td>14,17€</td><td>Bayou pice Traders</td><td>New Orleans</td><td>U.S.A.</td></tr>
+                        <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+                    </tbody>
+                </table>
+
+
+                <h3>SQL (exemple Access)</h3>
+                <pre><code>SELECT P.NomProd, P.CoutAchat, F.Societe, F.Ville<br>FROM Fournisseur AS F INNER JOIN Produit AS P ON P.NoFour = F.NoFour<br>WHERE (P.CoutAchat &lt; 25) AND (F.Pays LIKE "USA" OR F.Pays LIKE "Etats-Unis" OR F.Pays LIKE "U.S.A.");</code></pre>
+
+
+            </section>
+
+
+        </main>
+
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>&copy; Équipe KDou</p>
+            </div>
+        </footer>
+    </body>
+</html>

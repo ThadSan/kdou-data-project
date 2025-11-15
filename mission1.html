@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Mission 1 — KDou</title>
+        <link rel="stylesheet" href="assets/css/style.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container header-inner">
+                <a href="index.html" class="logo">KDou</a>
+                <nav class="main-nav" aria-label="Navigation principale">
+                    <ul>
+                        <li><a href="mission1.html">Mission 1</a></li>
+                        <li><a href="mission2.html">Mission 2</a></li>
+                        <li><a href="mission3.html">Mission 3</a></li>
+                        <li><a href="methodologie.html">Méthodologie</a></li>
+                        <li><a href="conclusion.html">Conclusion</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+
+        <main class="container">
+            <h1 class="fade-in">Mission 1 — Étude des données</h1>
+
+
+            <section>
+                <h2>Contexte</h2>
+                <p>
+                    La Mission 1 avait pour objectif de prendre en main la base de données de KDou et de comprendre la structure des informations disponibles. Nous avons commencé par analyser chaque table fournie dans le fichier Excel, en identifiant les clés primaires et candidates ainsi que les clés étrangères pour déterminer les liens entre les différentes entités (Clients, Fournisseurs, Commandes, Produits, etc.). 
+                </p>
+                <p>
+                    Ensuite, nous avons étudié le contenu de chaque colonne afin de comprendre son utilité pour l’entreprise. Des tableaux croisés dynamiques ont été utilisés pour obtenir des répartitions telles que le nombre de clients par ville et par code postal, tandis que les filtres et tris nous ont permis de repérer rapidement des incohérences et anomalies. Certaines vérifications ponctuelles ont confirmé des erreurs de saisie : doublons, adresses incorrectes, mails mal orthographiés, incohérences entre codes postaux et villes, ou encore codes clients mal saisis, empêchant le suivi correct des commandes. 
+                </p>
+                <p>
+                    Cette analyse a permis de mettre en évidence les limites d’un traitement des données uniquement sous Excel et la nécessité de migrer vers un système relationnel pour garantir l’intégrité et la fiabilité des informations. Les anomalies détectées ont un impact direct sur la satisfaction client et la qualité du service : commandes non traitées ou communications erronées, comme dans le cas de Maria Larson ou de Marc Randon. La Mission 1 pose ainsi les bases pour améliorer la qualité des données et préparer des analyses plus poussées dans les missions suivantes.
+                </p>
+            </section>
+
+
+            <section>
+                <h2>Bilan structuré</h2>
+                <p>Exemples d'anomalies détectées :</p>
+                <ul>
+                    <li>Fautes d'orthographe dans les pays (Suède / Suéde / U.S.A)</li>
+                    <li>Adresses mal formatées (codes postaux incohérents)</li>
+                    <li>Mauvaises clés clients (ex : FOLK0 vs FOLKO)</li>
+                    <li>Doublons d'emails (contact@parisienne.fr utilisé deux fois)</li>
+                </ul>
+
+
+                <h3>Extrait (tableau)</h3>
+                <table class="result">
+                    <caption>Exemple d'erreurs relevées</caption>
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Champ</th>
+                            <th>Exemple</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Fournisseur</td><td>Pays</td><td>Suéde / U.S.A</td>
+                        </tr>
+                        <tr>
+                            <td>Clientèle</td><td>CodePostal</td><td>7600 (Paris?)</td>
+                        </tr>
+                        <tr>
+                            <td>Clientèle</td><td>Mail</td><td>or<u>e</u>nge@... / contact@parisienne.fr</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Perspectives d'amélioration</h2>
+                <p>
+                    Pour améliorer la qualité et la fiabilité des données, il est recommandé de mettre en place des normes de saisie strictes et des contrôles automatisés. Par exemple, les numéros de téléphone doivent suivre un format unique, les codes postaux et les villes doivent être vérifiés, les pays choisis depuis une liste de référence et les adresses e-mail soumises à une contrainte d’unicité. Ces mesures permettraient de réduire les doublons et erreurs de saisie.
+                </p>
+                <p>
+                    De plus, l’utilisation d’une véritable base de données relationnelle (Access, MySQL, PostgreSQL, etc.) est fortement conseillée. Elle permettrait de renforcer l’intégrité des liens entre les tables, d’assurer un suivi global fiable et de faciliter l’exploitation des informations pour les missions suivantes. L’ensemble de ces améliorations contribuera non seulement à optimiser l’organisation interne de KDou, mais également à améliorer la satisfaction client et la cohérence de l’information pour des prises de décision stratégiques plus efficaces.
+                </p>
+            </section>
+
+
+        </main>
+
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>&copy; Équipe KDou</p>
+            </div>
+        </footer>
+    </body>
+</html>

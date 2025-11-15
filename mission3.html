@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Mission 3 — KDou</title>
+        <link rel="stylesheet" href="assets/css/style.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container header-inner">
+                <a href="index.html" class="logo">KDou</a>
+                <nav class="main-nav" aria-label="Navigation principale">
+                    <ul>
+                        <li><a href="mission1.html">Mission 1</a></li>
+                        <li><a href="mission2.html">Mission 2</a></li>
+                        <li><a href="mission3.html">Mission 3</a></li>
+                        <li><a href="methodologie.html">Méthodologie</a></li>
+                        <li><a href="conclusion.html">Conclusion</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+
+        <main class="container">
+            <h1 class="fade-in">Mission 3 — Indicateurs SQL</h1>
+
+
+            <section>
+                <h2>Contexte</h2>
+                <p>
+                La Mission 3 avait pour objectif d’exploiter la nouvelle version de la base de données de KDou afin de produire des indicateurs calculés pertinents pour l’entreprise. Cette version améliorée intègre des évolutions structurelles permettant une exploitation plus fiable et complète des données, notamment la mise en relation des clients proches pour optimiser les livraisons, la normalisation des informations sur les pays des fournisseurs, et la gestion des marges des produits en fonction de leur coût d’achat et des coefficients appliqués.
+                </p>
+                <p>
+                Nous avons analysé les relations entre les différentes tables pour calculer des indicateurs financiers et opérationnels, tels que la marge réalisée par produit, la répartition des livraisons groupées par zone géographique, ou encore la contribution de chaque fournisseur à la rentabilité globale de KDou. L’utilisation du langage SQL nous a permis de créer des requêtes complexes, combinant calculs, regroupements et filtrages, afin d’obtenir des résultats précis et exploitables.
+                </p>
+                <p>
+                Cette étape finale a consolidé l’ensemble des travaux des missions précédentes et a permis de générer des indicateurs directement liés aux décisions stratégiques de l’entreprise, en particulier sur l’optimisation des prix, l’organisation logistique et la rentabilité des produits. Ces analyses constituent une base solide pour proposer des recommandations concrètes visant à améliorer l’efficacité opérationnelle et la performance commerciale de KDou.
+                </p>
+            </section>
+
+
+            <section>
+                <h2>Indicateurs proposés (un par personne)</h2>
+
+                <article class="indicator">
+                    <h3>1 — Fournisseurs proposant plusieurs produits (Thadsan T)</h3>
+                    <p><strong>Énoncé :</strong> Afficher les fournisseurs qui proposent plus d’un produit afin d’identifier ceux ayant une offre diversifiée.</p>
+                    <p><strong>SQL (exemple) :</strong></p>
+                    <pre><code>SELECT F.Societe, COUNT(P.RefProd) AS NombreProduits<br>FROM Fournisseur AS F<br>INNER JOIN Produit AS P ON F.NoFour = P.NoFour<br>GROUP BY F.Societe<br>HAVING COUNT(P.RefProd) > 1<br>ORDER BY NombreProduits DESC;</code></pre>
+                </article>
+
+
+                <article class="indicator">
+                    <h3>2 — Répartition des produits par catégorie et par pays (Leonor Z)</h3>
+                    <p><strong>Énoncé :</strong> Identifier d’où dans le monde proviennent les produits de KDou et combien sont disponibles par catégorie et par pays.</p>
+                    <p><strong>SQL (exemple) :</strong></p>
+                    <pre><code>SELECT Categorie.NomCateg as Catégorie ,Pays.PaysFR As PaysFournisseur , COUNT(Produit.RefProd) AS NombreProduit<br>FROM ((Pays INNER JOIN Fournisseur ON Pays.NoPays = Fournisseur.NoPays) INNER JOIN Produit ON Fournisseur.NoFour = Produit.NoFour) INNER JOIN Categorie ON Categorie.CodeCateg = Produit.CodeCateg<br>GROUP BY  Pays.PaysFR, Categorie.NomCateg<br>ORDER BY 1,3 DESC;</code></pre>
+                </article>
+
+
+                <article class="indicator">
+                    <h3>3 — Classement des produits les plus vendus (Martin N)</h3>
+                    <p><strong>Énoncé :</strong> Additionner les quantités commandées pour chaque produit afin de connaître le volume total de ventes et identifier les références les plus populaires.</p>
+                    <p><strong>SQL (exemple) :</strong></p>
+                    <pre><code>SELECT P.NomProd, SUM(DC.Quantite)<br>FROM DetailCommande DC INNER JOIN Produit P ON DC.RefProd<br>GROUP BY P.NomProd<br>ORDER BY 2 DESC;</code></pre>
+                </article>
+
+
+                <article class="indicator">
+                    <h3>4 — Top 5 des produits selon la quantité par unité (Kylian D)</h3>
+                    <p><strong>Énoncé :</strong> Afficher les cinq produits ayant la plus forte valeur pour QteParUnit, avec leur nom, la valeur, le nom du fournisseur et leur catégorie.</p>
+                    <p><strong>SQL (exemple) :</strong></p>
+                    <pre><code>SELECT TOP 5, Pr.RefProd, Pr.NomProd, Pr.QteParUnit, F.Societe AS NomFournisseur, C.Description AS NomCategorie<br>FROM (Produit AS Pr INNER JOIN Fournisseur AS F ON Pr.NoFour = F.NoFour) INNER JOIN Categorie AS C ON Pr.CodeCateg = C.CodeCateg<br>ORDER BY Pr.QteParUnit DESC;</code></pre>
+                </article>
+
+
+            </section>
+
+
+        </main>
+
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>&copy; Équipe KDou</p>
+            </div>
+        </footer>
+    </body>
+</html>

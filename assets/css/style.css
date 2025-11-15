@@ -1,0 +1,234 @@
+:root{
+--accent: #f33c3c;    /* couleur accent red */
+--bg: #f7f7f8;        /* arrière-plan global */
+--card: #ffffff;      /* fond cartes / sections */
+--text: #222;         /* couleur texte */
+--muted: #666;        /* texte "secondaire" */
+--max-width: 1100px;    /* largeur max contenu */
+}
+
+/* global reset et box-sizing */
+* {box-sizing:border-box}
+
+html,body {
+    height:100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column; /* pour footer sticky bottom*/
+}
+
+body > main {flex:1;} /* le main prend tout l'espace restant*/
+
+body {
+    margin:0;
+    font-family: 'Poppins', system-ui, -apple-system, Arial;
+    background:var(--bg);
+    color:var(--text);
+}
+
+.container {
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:1rem;
+}
+
+/* header & nav */
+.site-header {
+    position:sticky;
+    top:0;
+    left:0;
+    right:0;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:saturate(120%) blur(4px);
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    z-index:100;
+}
+.header-inner {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:.75rem 1rem;
+}
+.logo {
+    font-weight:700;
+    font-size:1.25rem;
+    color:var(--text);
+    text-decoration: none;
+}
+.logo:hover {
+    color: var(--accent);
+}
+
+.main-nav ul {
+    list-style:none;
+    display:flex;
+    gap:.5rem;
+    margin:0;
+    padding:0;
+}
+.main-nav a {
+    display:inline-block;
+    padding:.5rem .75rem;
+    border-radius:6px;
+    text-decoration:none;
+    color:var(--text);
+    transition:all .22s; /* effet transition hover */
+}
+.main-nav a:hover {
+    background:var(--accent);
+    color:#fff;
+}
+
+/* main content */
+main {
+    padding-top:40px;
+    padding-bottom:4rem;
+}
+main p {text-align: justify;} 
+
+/* liens custom */
+a.link-custom {color: var(--accent); text-decoration: none;}
+a.link-custom:hover {text-decoration: underline;}
+
+/* hero */
+.hero {
+    background:var(--card);
+    border-radius:10px;
+    padding:2rem;
+    margin-top:1rem;
+}
+.fade-in {
+    opacity:0;
+    transform:translateY(1rem);
+    animation:fadeIn 700ms ease forwards 200ms; /* animation titre hero et pages */
+}
+@keyframes fadeIn{to{opacity:1;transform:none}}
+.lead {
+    color:var(--muted);
+}
+
+
+/* cards */
+.cards {
+    display:flex;
+    gap:1rem;
+    margin-top:1rem;
+    flex-wrap:wrap;
+}
+.card {
+    background:var(--card);
+    padding:1rem;
+    border-radius:8px;
+    box-shadow:0 6px 18px rgba(0,0,0,.04);
+    flex:1;min-width:220px;
+}
+.btn {
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    padding:.5rem .8rem;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+
+/* team / équipe */
+.team ul {
+    list-style: none;
+    display: flex;
+    justify-content: center; /* horizontal centré */
+    gap: 2rem;
+    padding: 0;
+    margin: 0;
+}
+.team ul li {
+    display: inline-block;
+    margin: 0;
+}
+.link-team {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.link-team:hover {
+    text-decoration: underline;
+}
+
+/* tables */
+table.result {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:1rem;
+}
+table.result th, table.result td {
+    border:1px solid #eee;
+    padding:.6rem;
+    text-align:left;
+}
+caption {
+    caption-side:top;
+    text-align:left;
+    padding:.5rem 0;
+    font-weight:600;
+}
+
+
+/* grid methodologie */
+.tools-grid {
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+}
+.tool {background:var(--card);
+    padding:1rem;
+    border-radius:8px;
+    flex:1;
+    min-width:220px;
+}
+
+
+/* indicateurs articles */
+.indicator {
+    background:var(--card);
+    padding:1rem;
+    border-radius:8px;
+    margin-bottom:1rem;
+}
+pre {
+    background:#f2f2f2;
+    padding:1rem;
+    border-radius:6px;
+    overflow:auto;
+}
+
+
+/* footer */
+.site-footer {
+    background:white;
+    border-top:1px solid #eee;
+    padding:.75rem 0;
+}
+.site-footer .container {
+    display:flex;
+    justify-content:center;
+}
+
+
+/* responsive */
+@media (max-width:900px){
+.cards{flex-direction:column}
+.header-inner{flex-direction:column;gap:.5rem}
+main{padding-top:140px}
+}
+
+
+/* selection style (accent) */
+::selection {
+    background:var(--accent);
+    color:#fff;
+}
+
+
+/* utilities */
+.hint{color:var(--muted);font-size:.9rem}
